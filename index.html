@@ -225,7 +225,8 @@ window.hbarChart=function(host,o){
  tk.forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,stroke:v===0?css("--base"):css("--grid"),"stroke-width":1},svg);T(svg,X(v),H-6,fmt(v,o.yd==null?1:o.yd),{"text-anchor":"middle"})});
  const c=css("--s1");
  o.items.forEach((d,i)=>{const cy=m.t+i*rowH+rowH/2,bh=14,x0=X(0),x1=X(d.v),left=Math.min(x0,x1),w=Math.max(1,Math.abs(x1-x0)),r=Math.min(4,w/2);
-  T(svg,m.l-10,cy+4,d.k,{"text-anchor":"end",fill:css("--ink")});
+  {const mx=Math.max(8,Math.floor((m.l-12)/6.3)),w=String(d.k).split(" ");let a=[""];w.forEach(t=>{const l=a[a.length-1];if(l&&(l+" "+t).length>mx&&a.length<2)a.push(t);else a[a.length-1]=l?l+" "+t:t});
+  if(a.length>1)a.forEach((t,j)=>T(svg,m.l-10,cy+(j?13:0)-4,t,{"text-anchor":"end",fill:css("--ink")}));else T(svg,m.l-10,cy+4,a[0],{"text-anchor":"end",fill:css("--ink")})}
   const p=d.v>=0?`M${left} ${cy-bh/2}H${left+w-r}Q${left+w} ${cy-bh/2} ${left+w} ${cy-bh/2+r}V${cy+bh/2-r}Q${left+w} ${cy+bh/2} ${left+w-r} ${cy+bh/2}H${left}Z`:`M${left+w} ${cy-bh/2}H${left+r}Q${left} ${cy-bh/2} ${left} ${cy-bh/2+r}V${cy+bh/2-r}Q${left} ${cy+bh/2} ${left+r} ${cy+bh/2}H${left+w}Z`;
   const b=el("path",{d:p,fill:c,opacity:(o.hi&&d.k!==o.hi)?0.5:1},svg);T(svg,d.v>=0?left+w+6:X(0)+6,cy+4,fmt(d.v,o.yd==null?2:o.yd),{"text-anchor":"start",fill:css("--ink"),"font-weight":600});
   const hit=el("rect",{x:0,y:cy-rowH/2,width:W,height:rowH,fill:"transparent",tabindex:0},svg);
@@ -261,7 +262,7 @@ const SBN=D.sb_market.filter(x=>x.k!=="Argentina");
 const sortedSB=(k)=>[...SBN].sort((a,b)=>b[k]-a[k]).map(x=>({k:x.k,v:x[k]}));
 const PE=[...D.peers].sort((a,b)=>b.int_rev-a.int_rev).map(p=>({k:p.n,v:p.int_rev}));
 const FC=D.fiscal_comp;
-const CS={"Agriculture, forestry & fishing": "Agropecuario", "Mining": "Minería", "Manufacturing": "Manufactura", "Electricity, gas & water": "Electricidad, gas y agua", "Construction": "Construcción", "Trade (wholesale & retail)": "Comercio", "Hotels & restaurants": "Hoteles y restaurantes", "Transport, storage & communications": "Transporte y comunicaciones", "Real estate, business & rental services": "Inmobiliario y servicios empresariales", "Home purchase (mortgages)": "Hipotecas de vivienda", "Community, social & personal services": "Servicios comunitarios y personales", "Microenterprises": "Microempresas"};
+const CS={"Agriculture, forestry & fishing": "Agropecuario", "Mining": "Minería", "Manufacturing": "Manufactura", "Electricity, gas & water": "Electricidad, gas y agua", "Construction": "Construcción", "Trade (wholesale & retail)": "Comercio", "Hotels & restaurants": "Hoteles y restaurantes", "Transport, storage & communications": "Transporte y comunic.", "Real estate, business & rental services": "Inmobiliario y empresarial", "Home purchase (mortgages)": "Hipotecas de vivienda", "Community, social & personal services": "Servicios personales", "Microenterprises": "Microempresas"};
 const T=D.debt_types;
 window.__charts=[
  ()=>lineChart(document.getElementById("c_debt"),{title:"Deuda bruta del gobierno general",x:D.debt.map(d=>d.y),series:[{name:"Deuda bruta, % del PIB",short:"Deuda",color:"--s1",y:D.debt.map(d=>d.v),dashFrom:D.debt.findIndex(d=>d.y===2026)}],yd:1,unit:"%",h:250,mark:[{i:D.debt.findIndex(d=>d.y===2026),label:"Proyección FMI →"}],tick:(y,i)=>i%3===0?String(y):"",tipTitle:y=>String(y)}),
