@@ -162,6 +162,12 @@ tr{break-inside:avoid}
 #cform .fn{margin:0;font-size:13.5px;color:#d6deea}#cform .fn a{color:#fff}
 @media (max-width:640px){#cform{grid-template-columns:1fr}}
 @media print{#cform,#cbtn{display:none}}
+#cform .opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+#cform .opts[hidden]{display:none}
+#cform .opts p{flex-basis:100%;margin:0 0 2px;color:#fff;font-size:14px}
+#cform .opts .fn{margin:4px 0 0}
+.cta .btn.alt{background:transparent;border:1px solid rgba(255,255,255,.55)}
+@media print{#cform .opts{display:none}}
 </style></head><body>
 <header class="mast"><div class="top"><span>Economic Outlook · República Dominicana</span><span><span class="h">Edición </span>diciembre 2026</span></div>
 <div class="cover"><div><div class="rule"></div><h1>Economic Outlook:<br>República Dominicana</h1>
@@ -181,8 +187,8 @@ tr{break-inside:avoid}
 <label>Empresa u organización<input name="empresa" type="text" autocomplete="organization"></label>
 <label>Su nombre<input name="nombre" type="text" autocomplete="name"></label>
 <label class="w">¿A qué se dedica su empresa y qué le interesa saber?<textarea name="interes" rows="4" required placeholder="Ej.: distribuimos equipos de energía solar y nos interesa cómo evolucionan el subsidio eléctrico y el crédito al sector."></textarea></label>
-<button type="submit" class="btn">Preparar el correo</button>
-<p class="fn" id="cnote" hidden>Se abrió su programa de correo con el mensaje listo. Si no se abrió, escriba directamente a <a href="mailto:renguzmanr@gmail.com">renguzmanr@gmail.com</a>.</p>
+<button type="submit" class="btn">Preparar el mensaje</button>
+<div class="opts" id="copts" hidden><p>Su mensaje está listo. Elija dónde enviarlo:</p><a class="btn" id="lg" href="#" target="_blank" rel="noopener">Abrir en Gmail</a><a class="btn alt" id="lo" href="#" target="_blank" rel="noopener">Abrir en Outlook</a><a class="btn alt" id="lm" href="#">Mi programa de correo</a><p class="fn">O escriba directamente a <a href="mailto:renguzmanr@gmail.com">renguzmanr@gmail.com</a>.</p></div>
 </form>
 </aside>
 <footer><div class="who"><b>René Guzmán Reyes</b> · <a href="mailto:renguzmanr@gmail.com">renguzmanr@gmail.com</a> · diciembre 2026</div><p class="disc">Documento informativo. No constituye asesoría de inversión, legal ni tributaria. Las cifras pueden ser revisadas por las fuentes.</p></footer>
@@ -283,16 +289,18 @@ window.renderAll=function(){(window.__charts||[]).forEach(f=>f())};
 let to;window.addEventListener("resize",()=>{clearTimeout(to);to=setTimeout(renderAll,120)});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderAll);
 })();
-</script><script>/* Contact form: no server. Builds a mailto: message from the fields (nothing is sent until the visitor sends the email). */
+</script><script>/* Contact form: no server. Builds the message from the fields; nothing is sent until the visitor sends the email from their own mail service. */
 (function(){
  var f=document.getElementById("cform"),b=document.getElementById("cbtn");if(!f||!b)return;
- b.addEventListener("click",function(){f.hidden=!f.hidden;b.setAttribute("aria-expanded",String(!f.hidden));if(!f.hidden)f.querySelector("input").focus()});
+ b.addEventListener("click",function(){f.hidden=!f.hidden;b.setAttribute("aria-expanded",String(!f.hidden));if(!f.hidden)f.querySelector("select").focus()});
  f.addEventListener("submit",function(e){e.preventDefault();
-  var v=function(n){return f.elements[n].value.trim()};
+  var v=function(n){return f.elements[n].value.trim()},to=f.dataset.to,q=encodeURIComponent;
   var body="Sector: "+v("sector")+"\nEmpresa: "+v("empresa")+"\nNombre: "+v("nombre")+"\n\nQué me interesa:\n"+v("interes")+"\n\n(Enviado desde Economic Outlook: República Dominicana)";
   var subj="Informe sectorial: "+v("sector")+(v("empresa")?" - "+v("empresa"):"");
-  window.location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
-  document.getElementById("cnote").hidden=false;
+  document.getElementById("lg").href="https://mail.google.com/mail/?view=cm&fs=1&to="+q(to)+"&su="+q(subj)+"&body="+q(body);
+  document.getElementById("lo").href="https://outlook.office.com/mail/deeplink/compose?to="+q(to)+"&subject="+q(subj)+"&body="+q(body);
+  document.getElementById("lm").href="mailto:"+to+"?subject="+q(subj)+"&body="+q(body);
+  document.getElementById("copts").hidden=false;document.getElementById("copts").scrollIntoView({block:"nearest"});
  });
 })();
 </script><script>
